@@ -45,8 +45,16 @@ let str_path =
           ) p
         | Page s -> [""; s])
 in
+let title =
+  let package_title = Printf.sprintf "%s %s · Rocq Package" package.name (Package.render_version package) in
+  match List.rev str_path with
+  | [] -> package_title
+  | head :: _ ->
+      if head = "" then package_title
+      else Printf.sprintf "%s · %s" head package_title
+in
 Package_layout.render
-~title:(Printf.sprintf "%s %s · Rocq Package" package.name (Package.render_version package))
+~title
 ~description:(Printf.sprintf "%s %s: %s" package.name (Package.render_version package) package.synopsis)
 ~package
 ~path
