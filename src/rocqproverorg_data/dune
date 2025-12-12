@@ -23,7 +23,7 @@
    %{workspace_root}
    (with-stdout-to
     %{target}
-    (run %{ood_gen} academic_institution)))))
+    (run %{ood_gen} academic_institutions)))))
 
 (rule
  (target academic_testimonial.ml)
@@ -71,7 +71,7 @@
    %{workspace_root}
    (with-stdout-to
     %{target}
-    (run %{ood_gen} code_example)))))
+    (run %{ood_gen} code_examples)))))
 
 (rule
  (target event.ml)
@@ -180,7 +180,7 @@
    %{workspace_root}
    (with-stdout-to
     %{target}
-    (run %{ood_gen} page)))))
+    (run %{ood_gen} pages)))))
 
 (rule
  (target paper.ml)
